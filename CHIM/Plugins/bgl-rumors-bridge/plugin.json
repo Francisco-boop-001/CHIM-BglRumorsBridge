@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Dwemer-Dynamics/CHIM/dev/client/docs/plugins/plugin.schema.json",
+    "id": "bgl-rumors-bridge",
+    "name": "BGL Rumors Bridge",
+    "version": "0.1.0",
+    "description": "Feeds active Dynamic Oghma rumors (via CHIM's native RumorManager, plus optional current-hold position tags) into Background Life thought and conversation prompts so offline NPCs hear the news. Pure PHP, no ESP.",
+    "authors": [
+        {
+            "name": "Francisco-boop-001"
+        }
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/Francisco-boop-001/CHIM-BglRumorsBridge",
+    "image": "assets/cover.png",
+    "api": "^1.0.0",
+    "entry": "BglRumorsBridge\\BglRumorsBridgePlugin",
+    "autoload": {
+        "psr-4": {
+            "BglRumorsBridge\\": "src/"
+        }
+    },
+    "hooks": [
+        "dialogue.context.sections"
+    ],
+    "settings": {
+        "enabled": {
+            "type": "boolean",
+            "default": true,
+            "label": "Enable BGL Rumors Bridge",
+            "group": "Background Life"
+        },
+        "include_in_bgl_thought": {
+            "type": "boolean",
+            "default": true,
+            "label": "Inject Into BGL Thoughts",
+            "group": "Background Life"
+        },
+        "include_in_bgl_conversation": {
+            "type": "boolean",
+            "default": true,
+            "label": "Inject Into BGL Conversations",
+            "group": "Background Life"
+        },
+        "include_current_hold_tag": {
+            "type": "boolean",
+            "default": true,
+            "label": "Include Current Hold Tag",
+            "group": "Rumor Scope"
+        },
+        "max_rumors": {
+            "type": "integer",
+            "default": 3,
+            "min": 1,
+            "max": 10,
+            "label": "Max Rumors Per Prompt",
+            "group": "Rumor Scope"
+        }
+    }
+}
